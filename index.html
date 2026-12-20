@@ -2332,7 +2332,7 @@ async function restoreDraft() {
     };
     if (typeof equipmentLoaded !== 'undefined' && equipmentLoaded) { populateEquipmentSelect(); }
     showBookingStep(Math.min(Math.max(parseInt(d.step) || 1, 1), TOTAL_STEPS));
-    const _db = document.getElementById('draft-banner'); if (_db) _db.firstElementChild.textContent = '💾 Welcome back! We restored the information you already filled in. It is saved on this device only and cleared once you submit.';
+    const _db = document.getElementById('draft-banner'); if (_db) _db.firstElementChild.textContent = ' Welcome back! We restored the information you already filled in. It is saved on this device only and cleared once you submit.';
   } finally {
     restoringDraft = false;
   }
