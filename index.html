@@ -311,6 +311,15 @@
   .empty-state p { font-size: 0.875rem; }
 
   /* BOOKING TOTAL */
+  .bt-row { display:flex; justify-content:space-between; gap:1rem; padding:0.2rem 0; }
+  .bt-row span { color: var(--mid); }
+  .bt-row strong { text-align:right; }
+  .bt-grand { border-top:1px dashed var(--border); margin-top:0.35rem; padding-top:0.5rem; font-size:1rem; }
+  .bt-grand span { color: var(--brown); font-weight:600; }
+  .bt-note { font-size:0.75rem; color:var(--mid); margin-top:0.4rem; line-height:1.5; }
+  .draft-note { font-size:0.75rem; color:#2C4A3E; margin-top:0.3rem; }
+  .draft-banner { font-size:0.75rem; color:var(--mid); background:var(--cream); border:1px solid var(--border); border-radius:var(--radius); padding:0.5rem 0.75rem; margin-bottom:1rem; display:flex; justify-content:space-between; gap:0.75rem; align-items:center; flex-wrap:wrap; }
+  .draft-banner button { background:none; border:none; color:var(--rust); text-decoration:underline; cursor:pointer; font-size:0.75rem; padding:0; font-family:inherit; }
   #booking-total { margin-bottom: 1rem; padding: 0.875rem 1rem; background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.875rem; color: var(--brown); display: none; }
 
   /* RESPONSIVE */
@@ -564,13 +573,13 @@
         <p>Complete all 4 steps and we&#39;ll confirm your booking once down payment and security deposit are received. Payment via GCash or Maya.</p>
         <ul class="info-list">
           <li>Valid government-issued ID (2 IDs) required</li>
-          <li>&#8369;500 refundable security deposit required</li>
+          <li>&#8369;200 refundable security deposit required</li>
           <li>50% down payment to confirm booking</li>
           <li>Located in Bosongon, Tubigon, Bohol</li>
         </ul>
         <!-- Mobile-only quick summary -->
         <div class="mobile-booking-summary" id="mobile-booking-summary">
-          <span> 2 valid IDs &nbsp;·&nbsp; ₱500 Security Deposit &nbsp;·&nbsp; 50% Down Payment</span>
+          <span> 2 valid IDs &nbsp;·&nbsp; ₱200 Security Deposit &nbsp;·&nbsp; 50% Down Payment</span>
         </div>
       </div>
       <div class="form-card fade-up stagger-1">
@@ -785,7 +794,13 @@
               <div class="err-msg" id="e-end">⚠ End date must be after start date.</div>
             </div>
           </div>
-          <div id="booking-total">Estimated Total: <strong id="total-amount">—</strong></div>
+          <div id="booking-total">
+            <div class="bt-row"><span>Rate applied</span><strong id="total-rate">—</strong></div>
+            <div class="bt-row"><span>Rental fee</span><strong id="total-amount">—</strong></div>
+            <div class="bt-row"><span>Security deposit (refundable)</span><strong>₱200</strong></div>
+            <div class="bt-row bt-grand"><span>Overall payment</span><strong id="total-grand">—</strong></div>
+            <div class="bt-note" id="total-down"></div>
+          </div>
           <div class="form-group">
             <label>Will you bring the unit via plane? <span class="req">*</span></label>
             <div class="radio-group">
@@ -863,7 +878,10 @@
             <div class="summary-row"><span class="summary-label">Purpose</span><span class="summary-val" id="s-purpose">—</span></div>
             <div class="summary-row"><span class="summary-label">Rental Period</span><span class="summary-val" id="s-dates">—</span></div>
             <div class="summary-row"><span class="summary-label">Duration</span><span class="summary-val" id="s-duration">—</span></div>
-            <div class="summary-row"><span class="summary-label">Estimated Total</span><span class="summary-val" id="s-total">—</span></div>
+            <div class="summary-row"><span class="summary-label">Rate</span><span class="summary-val" id="s-rate">—</span></div>
+            <div class="summary-row"><span class="summary-label">Rental Fee</span><span class="summary-val" id="s-total">—</span></div>
+            <div class="summary-row"><span class="summary-label">Security Deposit</span><span class="summary-val">₱200 (refundable)</span></div>
+            <div class="summary-row"><span class="summary-label">Overall Payment</span><span class="summary-val" id="s-grand">—</span></div>
           </div>
         </div>
 
@@ -871,9 +889,17 @@
         <div class="form-step" id="fstep4">
           <div class="step-header">
             <div class="step-badge"><div class="step-badge-num">4</div><div class="step-badge-title">Payment</div></div>
-            <p class="step-desc">Complete 50% down payment + ₱500 refundable security deposit to confirm your booking.</p>
+            <p class="step-desc">Complete 50% down payment + ₱200 refundable security deposit to confirm your booking.</p>
           </div>
-          <div class="info-banner"><span class="info-banner-icon">💡</span><span>The security deposit of <strong>₱500</strong> is fully refundable provided all equipment is returned in good condition.</span></div>
+          <div id="pay-breakdown" style="display:none;background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:0.875rem;color:var(--brown);">
+            <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:var(--mid);margin-bottom:0.5rem;">Amount to Send Now</div>
+            <div class="bt-row"><span>Rental fee</span><strong id="pb-rental">—</strong></div>
+            <div class="bt-row"><span>50% down payment</span><strong id="pb-down">—</strong></div>
+            <div class="bt-row"><span>Security deposit (refundable)</span><strong>₱200</strong></div>
+            <div class="bt-row bt-grand"><span>Send now</span><strong id="pb-now">—</strong></div>
+            <div class="bt-note" id="pb-balance"></div>
+          </div>
+          <div class="info-banner"><span class="info-banner-icon">💡</span><span>The security deposit of <strong>₱200</strong> is fully refundable provided all equipment is returned in good condition.</span></div>
           <div style="background:rgba(200,118,26,0.08);border:1px solid rgba(200,118,26,0.25);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.25rem;">
             <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:var(--mid);margin-bottom:0.5rem;">Send Payment To:</div>
             <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
@@ -1047,6 +1073,19 @@ const categoryIcons = {
   accessory: `<svg viewBox="0 0 80 80" fill="none"><rect x="15" y="28" width="50" height="32" rx="6" fill="#3D2B1F" fill-opacity=".15" stroke="#3D2B1F" stroke-opacity=".25" stroke-width="1.5"/><rect x="28" y="20" width="24" height="10" rx="4" fill="#3D2B1F" fill-opacity=".12" stroke="#3D2B1F" stroke-opacity=".2" stroke-width="1.5"/><circle cx="40" cy="44" r="8" fill="#C8761A" fill-opacity=".3" stroke="#C8761A" stroke-opacity=".5" stroke-width="1.5"/></svg>`,
 };
 
+// ─── RATE TABLE (per camera poster) ───────────────────────────────────────
+// h6 = 6 hours only · d12 = per day for 1–2 days · d3 = per day for 3 days up
+const SECURITY_DEPOSIT = 200;
+const RATE_TABLE = [
+  { match: /\bs\s*95\b/i,  h6: 280, d12: 400, d3: 350 },   // Canon S95
+  { match: /\bfz\s*55\b/i, h6: 180, d12: 300, d3: 250 },   // Kodak PixPro FZ55
+];
+function applyRateTable(eq) {
+  const r = RATE_TABLE.find(x => x.match.test(eq.name || ''));
+  if (r) { eq.price = r.d12; eq.price6h = r.h6; eq.price3d = r.d3; eq.salePrice = null; }
+  return eq;
+}
+
 const equipRef = ref(db, 'equipment');
 const availRef = ref(db, 'availability');
 let allEquipment = [];
@@ -1086,7 +1125,7 @@ onValue(equipRef, (snap) => {
       const val = child.val();
       // Normalize available: Firebase may store as string "true"/"false" or boolean
       val.available = val.available === true || val.available === 'true';
-      allEquipment.push({ id: child.key, ...val });
+      allEquipment.push(applyRateTable({ id: child.key, ...val }));
     });
   }
   equipmentLoaded = true;
@@ -1151,9 +1190,9 @@ function renderEquipment() {
           <div class="card-price">
             ${eq.salePrice
               ? `<span style="color:var(--rust);">₱${eq.salePrice.toLocaleString()}</span><span class="card-sale-badge">SALE</span><span class="card-price-original">₱${(eq.price||0).toLocaleString()}</span> <span>/ day</span>`
-              : `₱${(eq.price||0).toLocaleString()} <span>/ day</span>`
+              : `₱${(eq.price||0).toLocaleString()} <span>/ day (1–2 days)</span>`
             }
-            ${eq.price6h ? `<span class="card-price-hours">· ₱${eq.price6h.toLocaleString()} / 6 hrs</span>` : ''}
+            ${eq.price6h ? `<span class="card-price-hours">· ₱${eq.price6h.toLocaleString()} / 6 hours only</span>` : ''}
             ${eq.price3d ? `<span class="card-price-hours">· ₱${eq.price3d.toLocaleString()} / day (3 days up)</span>` : ''}
           </div>
           <button class="btn-rent" ${!eq.available ? 'disabled' : ''} onclick="scrollToBookAndSelect('${eq.id}')">
@@ -1168,7 +1207,7 @@ function renderEquipment() {
 // ─── POPULATE EQUIPMENT SELECT ────────────────────────────────────────────
 function populateEquipmentSelect() {
   const sel = document.getElementById('f-equipment');
-  const current = sel.value;
+  const current = sel.value || window.__pendingEq || '';
   // Show only available equipment (admin controls availability separately)
   const available = allEquipment.filter(e => e.available);
   sel.innerHTML = '<option value="">— Select Equipment —</option>' +
@@ -1177,13 +1216,12 @@ function populateEquipmentSelect() {
       const ranges = allAvailability[e.id] || [];
       const hasConfirmed = ranges.some(r => r.status === 'confirmed' || r.status === 'renting');
       const saleTag = e.salePrice ? ' 🏷 SALE' : '';
-      const label = hasConfirmed
-        ? `${e.name}${saleTag ? ' —' + saleTag : ''} — ⚠  booked`
-        : `${e.name}${saleTag ? ' —' + saleTag : ''}`;
+      const label = `${e.name}${saleTag ? ' —' + saleTag : ''}`;
       return `<option value="${e.id}" data-price="${activePrice}" data-price6h="${e.price6h || ''}" data-price3d="${e.price3d || ''}">${label}</option>`;
     }).join('');
   if (current) sel.value = current;
   if (window.updateRentalOptions) updateRentalOptions();
+  if (window.__afterEquipRestore) window.__afterEquipRestore();
 }
 
 // ─── CATEGORY FILTER ──────────────────────────────────────────────────────
@@ -1213,9 +1251,9 @@ window.updateRentalOptions = function() {
   const p6 = parseFloat(opt.dataset.price6h || 0);
   const p3 = parseFloat(opt.dataset.price3d || 0);
   let html = '';
-  if (p6) html += `<option value="6h">6 Hours — ₱${p6.toLocaleString()}</option>`;
-  html += `<option value="days">Per Day — ₱${day.toLocaleString()}/day</option>`;
-  if (p3) html += `<option value="3d">3 Days Up — ₱${p3.toLocaleString()}/day</option>`;
+  if (p6) html += `<option value="6h">6 Hours only — ₱${p6.toLocaleString()}</option>`;
+  html += `<option value="days">1–2 days — ₱${day.toLocaleString()}/day</option>`;
+  if (p3) html += `<option value="3d">3 days up — ₱${p3.toLocaleString()}/day</option>`;
   typeSel.innerHTML = html;
   if (prev && typeSel.querySelector(`option[value="${prev}"]`)) typeSel.value = prev;
   toggleRentalUI();
@@ -1227,7 +1265,7 @@ function toggleRentalUI() {
   if (endGroup) endGroup.style.display = is6h ? 'none' : '';
   if (hint) hint.style.display = is6h ? 'block' : 'none';
 }
-// Returns the effective rate, label and type for the current selection
+// Returns the effective rate: picked automatically from the number of days
 window.getRentalRate = function(days) {
   const sel = document.getElementById('f-equipment');
   const opt = sel.selectedOptions[0];
@@ -1236,40 +1274,43 @@ window.getRentalRate = function(days) {
   const p3 = parseFloat(opt?.dataset.price3d || 0);
   const chosen = document.getElementById('f-rental-type')?.value;
   if (chosen === '6h' && p6) return { type: '6h', rate: p6, label: '6 Hours' };
-  if (chosen === '3d' && p3) return { type: '3d', rate: p3, label: '3 Days Up' };
-  return { type: 'days', rate: dayRate, label: 'Per Day' };
+  if (days >= 3 && p3) return { type: '3d', rate: p3, label: '3 Days Up' };
+  return { type: 'days', rate: dayRate, label: 'Per Day (1–2 days)' };
 };
 
 window.calcTotal = function() {
   const sel = document.getElementById('f-equipment');
   toggleRentalUI();
-  // 6-hour rentals are single-day: end date follows start date
   if (document.getElementById('f-rental-type')?.value === '6h') {
     const sv = document.getElementById('f-start').value;
     if (sv) document.getElementById('f-end').value = sv;
   }
-  const _s0 = document.getElementById('f-start').value;
-  const _e0 = document.getElementById('f-end').value;
-  const _days0 = (_s0 && _e0 && new Date(_e0) >= new Date(_s0)) ? Math.max(1, Math.ceil((new Date(_e0) - new Date(_s0)) / 86400000)) : 1;
-  const _rr = getRentalRate(_days0);
-  const price = _rr.rate;
-  const eqId = sel.value;
-  const eqObj = allEquipment.find(e => e.id === eqId);
-  const isSale = eqObj && eqObj.salePrice;
+  if (window.saveDraftSoon) saveDraftSoon();
   const s = document.getElementById('f-start').value;
   const e = document.getElementById('f-end').value;
+  const days = (s && e && new Date(e) >= new Date(s)) ? Math.max(1, Math.ceil((new Date(e) - new Date(s)) / 86400000)) : 1;
+  const rtSel = document.getElementById('f-rental-type');
+  if (rtSel && rtSel.value !== '6h' && s && e && new Date(e) >= new Date(s)) {
+    const want = (days >= 3 && rtSel.querySelector('option[value="3d"]')) ? '3d' : 'days';
+    if (rtSel.value !== want) rtSel.value = want;
+  }
+  const rr = getRentalRate(days);
+  const price = rr.rate;
   const totalDiv = document.getElementById('booking-total');
-  const totalAmt = document.getElementById('total-amount');
+  const pay = document.getElementById('pay-breakdown');
+  const peso = n => '₱' + n.toLocaleString();
   if (price && s && e && new Date(e) >= new Date(s)) {
-    const days = Math.max(1, Math.ceil((new Date(e) - new Date(s)) / 86400000));
-    const total = price * days;
-    const is6h = _rr.type === '6h';
-    const saleNote = isSale ? ` <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:var(--rust);color:#fff;padding:0.1rem 0.4rem;border-radius:2px;letter-spacing:0.08em;">SALE PRICE</span>` : '';
-    totalAmt.innerHTML = is6h
-      ? `₱${total.toLocaleString()} (6 hours)${saleNote}`
-      : `₱${total.toLocaleString()} (${days} day${days>1?'s':''} × ₱${price.toLocaleString()})${saleNote}`;
+    const is6h = rr.type === '6h';
+    const rental = price * days;
+    const grand = rental + SECURITY_DEPOSIT;
+    const down = Math.ceil(rental * 0.5);
+    const now = down + SECURITY_DEPOSIT;
+    const balance = rental - down;
+    document.getElementById('total-rate').textContent = is6h ? `${peso(price)} (6 hours only)` : `${peso(price)}/day (${rr.type === '3d' ? '3 days up' : '1–2 days'})`;
+    document.getElementById('total-amount').textContent = is6h ? `${peso(rental)} (6 hours)` : `${peso(rental)} (${days} day${days>1?'s':''} × ${peso(price)})`;
+    document.getElementById('total-grand').textContent = peso(grand);
+    document.getElementById('total-down').textContent = `Send now: ${peso(now)} (50% down payment ${peso(down)} + ${peso(SECURITY_DEPOSIT)} deposit). Balance of ${peso(balance)} is paid on pick-up; the ${peso(SECURITY_DEPOSIT)} deposit is refunded when the unit is returned in good condition.`;
     totalDiv.style.display = 'block';
-    // Update summary
     const sBox = document.getElementById('summary-box');
     if (sBox) {
       sBox.style.display = 'block';
@@ -1278,14 +1319,22 @@ window.calcTotal = function() {
       document.getElementById('s-purpose').textContent = chosenPurpose || '—';
       document.getElementById('s-dates').textContent = `${s} → ${e}`;
       document.getElementById('s-duration').textContent = is6h ? '6 hours' : `${days} day${days>1?'s':''}`;
-      document.getElementById('s-total').textContent = `₱${total.toLocaleString()}`;
+      document.getElementById('s-rate').textContent = is6h ? `${peso(price)} (6 hours only)` : `${peso(price)}/day`;
+      document.getElementById('s-total').textContent = peso(rental);
+      document.getElementById('s-grand').textContent = peso(grand);
+    }
+    if (pay) {
+      pay.style.display = 'block';
+      document.getElementById('pb-rental').textContent = peso(rental);
+      document.getElementById('pb-down').textContent = peso(down);
+      document.getElementById('pb-now').textContent = peso(now);
+      document.getElementById('pb-balance').textContent = `Remaining rental balance of ${peso(balance)} is paid on pick-up. Overall payment: ${peso(grand)} (rental + deposit).`;
     }
   } else {
     totalDiv.style.display = 'none';
+    if (pay) pay.style.display = 'none';
   }
 };
-
-
 
 const today = new Date().toISOString().split('T')[0];
 document.getElementById('f-start').min = today;
@@ -1503,6 +1552,8 @@ function showBookingStep(s) {
   document.getElementById("btn-back").style.visibility = s === 1 ? "hidden" : "visible";
   document.getElementById("btn-next").textContent = s === TOTAL_STEPS ? "Submit Booking" : "Continue →";
   currentBookingStep = s;
+  if (s === 4) calcTotal();
+  if (window.saveDraft) saveDraft();
 }
 
 window.nextBookingStep = async function() {
@@ -1621,11 +1672,7 @@ function validateBookingStep(s) {
   }
   if (s === 3) {
     reqField("f-equipment","e-equipment");
-    if (document.getElementById("f-rental-type")?.value === "3d") {
-      const _s = document.getElementById("f-start")?.value, _e = document.getElementById("f-end")?.value;
-      const _d = (_s && _e && new Date(_e) >= new Date(_s)) ? Math.ceil((new Date(_e) - new Date(_s)) / 86400000) : 0;
-      if (_s && _e && _d < 3) { show("e-rental-type"); ok = false; } else hide("e-rental-type");
-    } else hide("e-rental-type");
+    hide("e-rental-type");
     if (!chosenPurpose) { show("e-purpose"); ok = false; } else hide("e-purpose");
     if (chosenPurpose === "Other") {
       const otherTxt = document.getElementById("f-other-purpose")?.value?.trim();
@@ -1751,6 +1798,10 @@ async function submitBooking() {
       equipmentId: eqSel.value,
       equipment: eqSel.selectedOptions[0]?.text.split(' —')[0] || '',
       price,
+      rentalFee: price * _dd,
+      securityDeposit: SECURITY_DEPOSIT,
+      grandTotal: price * _dd + SECURITY_DEPOSIT,
+      downPayment: Math.ceil(price * _dd * 0.5),
       rentalType: rentalRate.type,
       rentalLabel: rentalRate.label,
       purpose: (chosenPurpose === "Other" ? (document.getElementById("f-other-purpose")?.value?.trim() || "Other") : chosenPurpose),
@@ -1786,6 +1837,7 @@ async function submitBooking() {
       receiptImage: receiptImage || '',
     });
 
+    clearDraft();
     const finalBookingId = 'BDR-' + bookingId;
     document.getElementById("success-ref").textContent = finalBookingId;
     document.getElementById("booking-form-inner").style.display = "none";
@@ -1814,6 +1866,9 @@ async function submitBooking() {
         start_date:     startVal,
         end_date:       endVal,
         price:          price ? "\u20b1" + price.toLocaleString() : "\u2014",
+        rental_fee:     "\u20b1" + (price * _dd).toLocaleString(),
+        security_deposit: "\u20b1" + SECURITY_DEPOSIT,
+        total:          "\u20b1" + (price * _dd + SECURITY_DEPOSIT).toLocaleString(),
         pay_method:     radioState.pay || "\u2014",
         customer_email: customerEmail || "\u2014",
         customer_phone: phone || "\u2014",
@@ -1840,7 +1895,10 @@ async function submitBooking() {
       "Facebook     : " + (fb || "\u2014") + "\n\n" +
       "Equipment    : " + eqText + "\n" +
       "Rental Period: " + startVal + " to " + endVal + "\n" +
-      "Total        : " + (price ? "\u20b1" + price.toLocaleString() : "\u2014") + "\n" +
+      "Rate         : \u20b1" + price.toLocaleString() + (rentalRate.type === "6h" ? " (6 hours)" : "/day") + "\n" +
+      "Rental Fee   : \u20b1" + (price * _dd).toLocaleString() + "\n" +
+      "Deposit      : \u20b1" + SECURITY_DEPOSIT + "\n" +
+      "Overall Total: \u20b1" + (price * _dd + SECURITY_DEPOSIT).toLocaleString() + "\n" +
       "Payment      : " + (radioState.pay || "\u2014") + "\n" +
       "Receive via  : " + (radioState.recv || "\u2014") + "\n\n" +
       "Open the admin panel to review and confirm this booking.";
@@ -2048,6 +2106,7 @@ window.resetBookingForm = function() {
   calViewYear  = new Date().getFullYear();
   calViewMonth = new Date().getMonth();
   showBookingStep(1);
+  clearDraft();
 };
 
 // ─── SCROLL TO BOOK ───────────────────────────────────────────────────────
@@ -2097,6 +2156,194 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
 
+
+// ─── SAVE & RESTORE FORM (survives refresh / leaving to pay) ─────────────
+const DRAFT_KEY = 'bdr_booking_draft_v1';
+const DRAFT_MAX_AGE = 7 * 24 * 3600 * 1000; // 7 days
+const FILE_IDS = ['f-idimg1','f-idimg2','f-proofimg','f-selfie-img','f-cp-img','f-receipt-img'];
+let draftOff = false, restoringDraft = false, draftTimer = null;
+
+function idbOpen() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open('bdr_draft', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('files');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbOp(mode, fn) {
+  const db = await idbOpen();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('files', mode);
+    const req = fn(tx.objectStore('files'));
+    tx.oncomplete = () => res(req && req.result);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+const idbPut = (k, v) => idbOp('readwrite', st => st.put(v, k));
+const idbGet = (k) => idbOp('readonly', st => st.get(k));
+const idbClear = () => idbOp('readwrite', st => st.clear());
+const idbDel = (k) => idbOp('readwrite', st => st.delete(k));
+
+function shrinkImage(file, maxW = 1600, quality = 0.85) {
+  return new Promise(resolve => {
+    if (!file || !file.type.startsWith('image/')) return resolve(file);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => resolve(b || file), 'image/jpeg', quality);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+
+function setFileNote(id, name) {
+  const input = document.getElementById(id);
+  if (!input) return;
+  let note = document.getElementById('dn-' + id);
+  if (!name) { if (note) note.remove(); return; }
+  if (!note) { note = document.createElement('div'); note.id = 'dn-' + id; note.className = 'draft-note'; input.insertAdjacentElement('afterend', note); }
+  note.textContent = '✔ Saved: ' + name + ' (choose another file to replace it)';
+}
+
+function collectDraft() {
+  const fields = {};
+  document.querySelectorAll('#booking-form-inner input, #booking-form-inner select, #booking-form-inner textarea').forEach(el => {
+    if (!el.id || el.type === 'file' || el.type === 'radio') return;
+    fields[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+  return { t: Date.now(), step: currentBookingStep, fields, radio: { ...radioState }, purpose: chosenPurpose };
+}
+window.saveDraft = function() {
+  if (restoringDraft || draftOff) return;
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collectDraft())); } catch (e) {}
+};
+window.saveDraftSoon = function() {
+  if (restoringDraft || draftOff) return;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(saveDraft, 250);
+};
+function clearDraft() {
+  draftOff = true;
+  clearTimeout(draftTimer);
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  idbClear().catch(() => {});
+  FILE_IDS.forEach(id => setFileNote(id, ''));
+}
+window.clearDraftAndReload = function() {
+  if (!confirm('Clear all saved information on this device?')) return;
+  clearDraft();
+  location.reload();
+};
+
+// Any user action turns saving back on
+['input', 'change', 'click', 'touchstart'].forEach(ev =>
+  document.getElementById('booking-form-inner').addEventListener(ev, () => { draftOff = false; }, true));
+document.getElementById('booking-form-inner').addEventListener('input', saveDraftSoon);
+document.getElementById('booking-form-inner').addEventListener('change', async (e) => {
+  const el = e.target;
+  if (el && el.type === 'file' && FILE_IDS.includes(el.id)) {
+    const f = el.files && el.files[0];
+    try {
+      if (f) {
+        const blob = await shrinkImage(f);
+        await idbPut(el.id, { name: f.name, type: blob.type || f.type, blob });
+        setFileNote(el.id, '');
+      } else {
+        await idbDel(el.id);
+      }
+    } catch (err) { /* storage unavailable: form still works, just won't survive refresh */ }
+  }
+  saveDraftSoon();
+});
+
+// wrap user-action helpers so they save too
+['selectRadio', 'choosePurpose', 'calDayClick'].forEach(name => {
+  const orig = window[name];
+  if (!orig) return;
+  window[name] = function() { draftOff = false; const r = orig.apply(this, arguments); saveDraftSoon(); return r; };
+});
+
+async function restoreDraft() {
+  let d;
+  try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+  if (!d || !d.fields || Date.now() - d.t > DRAFT_MAX_AGE) { if (d) clearDraft(); draftOff = false; return; }
+  restoringDraft = true;
+  try {
+    // purpose first (it can clear the "other" text), then fields
+    if (d.purpose) {
+      const item = [...document.querySelectorAll('.purpose-item')].find(x => x.textContent.trim() === d.purpose);
+      if (item) choosePurpose(d.purpose, item);
+    }
+    const todayStr = new Date().toISOString().split('T')[0];
+    Object.entries(d.fields).forEach(([id, val]) => {
+      if (id === 'f-equipment' || id === 'f-rental-type') return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = !!val; else el.value = val;
+    });
+    // past dates are no longer valid
+    ['f-start', 'f-end'].forEach(id => { const el = document.getElementById(id); if (el && el.value && el.value < todayStr) el.value = ''; });
+    const st = document.getElementById('f-start'), en = document.getElementById('f-end');
+    if (st && en && st.value) en.min = st.value;
+    toggleConsentField();
+    const rel = document.getElementById('f-cp-relationship');
+    const cpWrap = document.getElementById('cp-other-wrap');
+    if (cpWrap) cpWrap.style.display = rel && rel.value === 'Other' ? 'block' : 'none';
+    // radio cards
+    Object.entries(d.radio || {}).forEach(([name, val]) => {
+      const card = document.getElementById(`rc-${name}-${val}`);
+      if (!card) return;
+      selectRadio(name, val, card);
+      const inp = card.querySelector('input[type=radio]'); if (inp) inp.checked = true;
+      if (name === 'recv') toggleDelivery(val === 'delivery');
+    });
+    // uploaded files (ID photos, receipt, etc.)
+    for (const id of FILE_IDS) {
+      try {
+        const rec = await idbGet(id);
+        if (rec && rec.blob) {
+          const file = new File([rec.blob], rec.name || (id + '.jpg'), { type: rec.type || 'image/jpeg' });
+          const dt = new DataTransfer(); dt.items.add(file);
+          document.getElementById(id).files = dt.files;
+          setFileNote(id, rec.name || file.name);
+        }
+      } catch (err) {}
+    }
+    // equipment + duration are filled once the equipment list has loaded
+    window.__pendingEq = d.fields['f-equipment'] || '';
+    window.__pendingType = d.fields['f-rental-type'] || '';
+    window.__afterEquipRestore = function() {
+      if (!window.__pendingEq) { window.__afterEquipRestore = null; return; }
+      const sel = document.getElementById('f-equipment');
+      if (sel.value === window.__pendingEq) {
+        const typeSel = document.getElementById('f-rental-type');
+        if (window.__pendingType && typeSel.querySelector(`option[value="${window.__pendingType}"]`)) typeSel.value = window.__pendingType;
+        sel.dispatchEvent(new Event('change'));
+        calcTotal();
+      }
+      window.__pendingEq = ''; window.__pendingType = ''; window.__afterEquipRestore = null;
+    };
+    if (typeof equipmentLoaded !== 'undefined' && equipmentLoaded) { populateEquipmentSelect(); }
+    showBookingStep(Math.min(Math.max(parseInt(d.step) || 1, 1), TOTAL_STEPS));
+    const _db = document.getElementById('draft-banner'); if (_db) _db.firstElementChild.textContent = '💾 Welcome back! We restored the information you already filled in. It is saved on this device only and cleared once you submit.';
+  } finally {
+    restoringDraft = false;
+  }
+  if (d.step > 1 || Object.values(d.fields).some(v => v === true || (typeof v === 'string' && v))) {
+    setTimeout(() => {
+      toast('Welcome back! Your filled-in form was restored.', 'success');
+      document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 600);
+  }
+}
+restoreDraft();
 </script>
 </body>
 </html>
